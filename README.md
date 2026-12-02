@@ -14,10 +14,12 @@ for the PIPs
 
 ## Prerequisites
 For generating PIPs
+
 1. C++ compiler
 2. Python3
 
 For fitting potentials
+
 3. Fortran 90 compiler
 4. LAPACK library
 
