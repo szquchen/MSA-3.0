@@ -1,0 +1,23 @@
+This folder contains the Fortran code for geometry optimization and normal mode
+analysis using the fitted potential. Essential files have already copied to this
+folder.
+
+Modify the compiler and suffix of the basisXXX.f90 file in Makefile and then
+compile two programs:
+make xopt.x
+make nma.x
+
+The geometry optimization uses Newton's method, and can optimize both minimum
+and saddle points. To run the program:
+./xopt.x ${input_geom} ${flag}
+For input geometry, it should be in xyz format, and Cartesian coordinates in
+Angstrom. Use 0 as flag for minimum, 1 for saddle point, 2 for second-order
+saddle (two imaginary frequencies), etc
+
+The optimized geometry is written to XXX.opt.
+
+To perform normal mode analysis:
+./nma.x ${optimizd_geom}
+
+The harmonic frequencies (in cm-1, imaginary frequency shown as a negative
+number) and eigenvectors are written to XXX.log
