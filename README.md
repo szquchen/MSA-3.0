@@ -25,8 +25,8 @@ For fitting potentials
 
 ## Major Improvements
 
-- A web GUI is provided to compute the number of PIPs before generating them 
-  to help the user choose the polynomial order
+- A web GUI `PIP_Molien_Calculator.html` is provided to compute the number
+  of PIPs before generating them to help the user choose the polynomial order
 - The C++ code runs 1-2 orders of magnitude faster
 - Fast reverse-mode differentiation is included in the Fortran code
 - The PIPs fitting basis can be pruned to a desired size
