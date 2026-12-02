@@ -1,0 +1,18 @@
+# Task type (1: fit the potential; 2: generate basis only)
+  1
+# Permutational symmetry (separated by space, e.g. 4 1 for A4B)
+  3 2 2 1 1 1
+# Max polynomial order
+  4
+# Desired number of PIPs
+  15000
+# Morse range parameter a in bohr (yij = exp(-rij/a))
+  2.0
+# Data file
+  example_Gly.xyz
+# Number of gradients used in the fit (0 for energy-only fit)
+  2800
+# Energy weight Ee. wt=Ee/(Ee+E), E is energy relative to minimum in Hartree.
+  1000000.0
+# Weight of gradients relative to energies
+  0.25
