@@ -1,17 +1,34 @@
 # MSA-3.0
 
-This repository contains Python scripts to perform various manipulations
-of permutationally invariant polynomials similar to those in
-PaulLHouston/PESPIP, including basis purification, pruning, attaching
-reverse-mode derivatives, etc.
+This repository is an improved version of
+[szquchen/MSA-2.0](https://github.com/szquchen/MSA-2.0) that generates
+permutationally invariant polynomials (PIPs) and fits potential energy
+surfaces (PESs) of molecules.
 
-For those tasks, PaulLHouston/PESPIP used Mathematica, which is not
-freely available for everyone. This project provides equivalent programs
-in Python.
+This package consists of several components:
+- A web GUI to determine the size of PIPs basis before generating them
+- A C++ code inside `emsa` that generates PIPs for a given molecule type
+- `postemsa.py` that converts the output of the C++ program to Fortran code
+for the PIPs
+- (Optional) A Fortran program to perform the fitting
 
-Run `python3 msa_driver.py` to read `msa.inp`, generate the EMSA basis, and
-optionally build and run a potential fit. See [the driver instructions](docs/msa_driver.md).
+## Prerequisites
+For generating PIPs
+1. C++ compiler
+2. Python3
 
-`postemsa.py` generates Fortran basis evaluations and reverse-mode Cartesian
-energy gradients from MONO/POLY tables. See [the gradient usage and validation
-notes](docs/derivatives_summary.md) for the calling sequence and tests.
+For fitting potentials
+3. Fortran 90 compiler
+4. LAPACK library
+
+## Major Improvements
+
+- A web GUI is provided to compute the number of PIPs before generating them 
+  to help the user choose the polynomial order
+- The C++ code runs 1-2 orders of magnitude faster
+- Fast reverse-mode differentiation is included in the Fortran code
+- The PIPs fitting basis can be pruned to a desired size
+
+## Usage
+Modify the input file `msa.inp`, then run `python3 msa_driver.py` to
+generate the PIPs basis, and optionally fit the potential.
